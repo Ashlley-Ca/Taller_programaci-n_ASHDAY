@@ -24,75 +24,79 @@ didáctico, creativo y lleno de sabor.
 <div class="row justify-content-center">
     <div class="col-md-8">
 
-```
-    <div class="card shadow-lg p-4">
+        <div class="card shadow-lg p-4">
 
-        <form>
+            @if(session('success'))
+                 <div class="alert alert-success">
+                   {{ session('success') }}
+                 </div>
+            @endif
 
-            <div class="row">
+            <form action="{{ route('pqrs.store') }}" method="POST">
+                @csrf
 
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">Nombres</label>
-                    <input type="text" class="form-control" placeholder="Ingresa tu nombre">
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nombres</label>
+                        <input type="text" name="nombres" class="form-control" placeholder="Ingresa tu nombre" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Apellidos</label>
+                        <input type="text" name="apellidos" class="form-control" placeholder="Ingresa tu apellido" required>
+                    </div>
+
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">Apellidos</label>
-                    <input type="text" class="form-control" placeholder="Ingresa tu apellido">
+                <div class="mb-3">
+                    <label class="form-label">Correo</label>
+                    <input type="email" name="correo" class="form-control" placeholder="ejemplo@email.com" required>
                 </div>
 
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Tipo de solicitud</label>
+                    <select name="tipo" class="form-select" required>
+                        <option value="Petición">Petición</option>
+                        <option value="Queja">Queja</option>
+                        <option value="Reclamo">Reclamo</option>
+                        <option value="Sugerencia">Sugerencia</option>
+                        <option value="Felicitación">Felicitación</option>
+                    </select>
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label">Correo electrónico</label>
-                <input type="email" class="form-control" placeholder="ejemplo@email.com">
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Mensaje</label>
+                    <textarea name="mensaje" class="form-control" rows="4" required></textarea>
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label">Tipo de solicitud</label>
-                <select class="form-select">
-                    <option>Petición</option>
-                    <option>Queja</option>
-                    <option>Reclamo</option>
-                    <option>Sugerencia</option>
-                    <option>Felicitación</option>
-                </select>
-            </div>
+                <div class="form-check mb-3">
+                    <input name="terminos" class="form-check-input" type="checkbox" required>
+                    <label class="form-check-label">
+                        Acepto los términos y condiciones
+                    </label>
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label">Mensaje</label>
-                <textarea class="form-control" rows="4" placeholder="Escribe aquí tu mensaje"></textarea>
-            </div>
+                <button type="submit" class="btn btn-success w-100">
+                    📤 Enviar mensaje
+                </button>
 
-            <div class="form-check mb-3">
-                <input class="form-check-input" type="checkbox">
-                <label class="form-check-label">
-                    Acepto los términos y condiciones
-                </label>
-            </div>
+            </form>
 
-            <button type="submit" class="btn btn-success w-100">
-                📤 Enviar mensaje
-            </button>
+            <small class="text-muted mt-3 d-block text-center">
+                Tu opinión es muy importante para mejorar nuestras recetas y contenido.
+            </small>
 
-        </form>
-
-        <small class="text-muted mt-3 d-block text-center">
-            Tu opinión es muy importante para mejorar nuestras recetas y contenido.
-        </small>
-
+        </div>
     </div>
-</div>
-```
-
 </div>
 
 <hr class="mt-5">
 
 <div class="text-center">
-<h5>👩‍💻 Proyecto creado por</h5>
-<p><strong>Ashlley Alejandra Castro</strong></p>
-<p><strong>Dayana Liseth Cuaran</strong></p>
+    <h5>👩‍💻 Proyecto creado por</h5>
+    <p><strong>Ashlley Alejandra Castro</strong></p>
+    <p><strong>Dayana Liseth Cuaran</strong></p>
 </div>
 
 @endsection

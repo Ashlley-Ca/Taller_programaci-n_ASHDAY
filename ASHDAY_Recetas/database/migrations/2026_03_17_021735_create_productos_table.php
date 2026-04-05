@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('productos', function (Blueprint $table) {
             $table->id();
+            $table->string('nombres');
+            $table->string('apellidos');
+            $table->string('correos');
+            $table->enum('tipo',['Queja','Peticion','Felicitaciones']);
+            $table->text('mensaje');
+            $table->boolean('acepto')->default(false);
             $table->timestamps();
         });
     }

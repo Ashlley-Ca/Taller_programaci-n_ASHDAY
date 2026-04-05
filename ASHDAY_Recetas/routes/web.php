@@ -1,23 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PaginaController;
+Route::get('/', [PaginaController::class, 'inicio'])->name('inicio');
+Route::get('/contacto', [PaginaController::class, 'contacto'])->name('contacto'); 
+Route::get('/mensajes', [PaginaController::class, 'mensajes'])->name('mensajes');
+Route::get('/menu', [PaginaController::class, 'menu'])->name('menu');
+Route::get('/nosotros', [PaginaController::class, 'nosotros'])->name('nosotros');
+Route::get('/videos', [PaginaController::class, 'videos'])->name('videos');
 
-Route::get('/', function () {
-    return view('inicio');
-})->name('inicio');
+use App\Http\Controllers\PqrsController;
 
-Route::get('/menu', function () {
-    return view('menu');
-})->name('menu');
+Route::get('/pqrs', [PqrsController::class, 'index'])->name('pqrs.index');
+Route::post('/pqrs', [PqrsController::class, 'store'])->name('pqrs.store');
 
-Route::get('/videos', function () {
-    return view('videos');
-})->name('videos');
-
-Route::get('/nosotros', function () {
-    return view('nosotros');
-})->name('nosotros');
-
-Route::get('/contacto', function () {
-    return view('contacto');
-})->name('contacto');
